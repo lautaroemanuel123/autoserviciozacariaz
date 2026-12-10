@@ -1,137 +1,99 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <title>Autoservicio Zacarias | Tu supermercado de confianza</title>
-  <meta name="description" content="Conocé el catálogo de productos de Autoservicio Zacarias. Almacén, bebidas, lácteos, limpieza, perfumería y congelados.">
-
-  <meta name="theme-color" content="#086337">
-
-  <link rel="stylesheet" href="static/css/styles.css">
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%2316834a'/%3E%3Ctext x='50' y='68' font-size='58' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3EZ%3C/text%3E%3C/svg%3E">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Autoservicio Zacarías | Tu autoservicio de confianza</title>
+  <link rel="stylesheet" href="./static/css/styles.css" />
 </head>
-
 <body>
+  <header class="topbar">
+    <a href="#inicio" class="brand">
+      <span class="brand-logo">Z</span>
+      <div class="brand-text">
+        <strong>Autoservicio Zacarías</strong>
+        <span>Tu autoservicio de confianza</span>
+      </div>
+    </a>
 
-  <!-- ENCABEZADO -->
-  <header class="site-header">
-    <div class="header-inner">
-
-      <a href="#" class="logo">
-        AUTOSERVICIO <span>ZACARIAS</span>
-      </a>
-
-      <nav>
-        <a href="#inicio">Inicio</a>
-        <a href="#catalogo">Productos</a>
-        <a href="#categorias">Categorías</a>
-        <a href="#contacto">Contacto</a>
-      </nav>
-
-    </div>
+    <nav class="nav-links" aria-label="Navegación principal">
+      <a href="#inicio">Inicio</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#ofertas">Ofertas</a>
+      <a href="#productos">Productos</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
   </header>
 
+  <section id="inicio" class="hero">
+    <div class="hero-content">
+      <span class="eyebrow">TU AUTOSERVICIO DE CONFIANZA</span>
+      <h1>Todo lo que necesitás, cerca tuyo.</h1>
+      <p>
+        Encontrá tus productos favoritos para el día a día y la compra del mes en Autoservicio Zacarías: almacén, bebidas, lácteos, golosinas, limpieza, perfumería y congelados.
+      </p>
+      <div class="hero-actions">
+        <a href="#productos" class="btn-primary">Ver productos</a>
+        <a href="#ofertas" class="btn-secondary">Ver ofertas</a>
+      </div>
+    </div>
+  </section>
+
   <main>
-
-    <!-- PORTADA -->
-    <section class="hero" id="inicio">
-      <div class="hero-content">
-
-        <h1>Todo lo que necesitás, cerca de vos.</h1>
-
-        <p>
-          Encontrá alimentos, bebidas, productos de limpieza,
-          perfumería y mucho más en Autoservicio Zacarias.
-        </p>
-
-        <a href="#catalogo" class="hero-button">
-          Explorar productos
-        </a>
-
-      </div>
-    </section>
-
-    <!-- CATEGORÍAS -->
-    <section class="container" id="categorias">
-
-      <div class="section-heading">
+    <section id="categorias" class="section">
+      <div class="section-head">
+        <span class="eyebrow">EXPLORÁ</span>
         <h2>Nuestras categorías</h2>
-        <p>Explorá los productos disponibles por sección.</p>
+        <p>Encontrá fácilmente lo que estás buscando.</p>
       </div>
-
-      <div id="categories"></div>
-
+      <div id="categories" class="categories-bar"></div>
     </section>
 
-    <!-- CATÁLOGO -->
-    <section class="container" id="catalogo">
-
-      <div class="section-heading">
-        <h2>Catálogo de productos</h2>
-        <p>Buscá tus productos favoritos y consultá su disponibilidad.</p>
+    <section id="ofertas" class="section">
+      <div class="section-head">
+        <span class="eyebrow">NO TE LAS PIERDAS</span>
+        <h2>Ofertas destacadas</h2>
+        <p>Seleccionados rendidores para la compra del mes.</p>
       </div>
-
-      <div class="search-area">
-        <input
-          id="search"
-          type="search"
-          placeholder="Buscar por producto, marca o categoría..."
-          aria-label="Buscar productos"
-        >
-      </div>
-
-      <div class="catalog-toolbar">
-        <strong>Productos del autoservicio</strong>
-        <span id="total">Cargando productos...</span>
-      </div>
-
-      <div id="products" aria-live="polite">
-        <p>Cargando catálogo...</p>
-      </div>
-
+      <div id="ofertasGrid" class="products-grid"></div>
     </section>
 
-    <!-- CONTACTO -->
-    <section class="container" id="contacto">
-
-      <div class="section-heading">
-        <h2>Estamos para ayudarte</h2>
-        <p>
-          Consultá por productos, marcas y disponibilidad.
-        </p>
+    <section id="productos" class="section">
+      <div class="section-head section-head-row">
+        <div>
+          <span class="eyebrow">NUESTRO CATÁLOGO</span>
+          <h2>Todos los productos</h2>
+          <p>Buscá y explorá los productos disponibles en nuestro catálogo.</p>
+        </div>
+        <span id="total" class="total-pill">0 productos</span>
       </div>
 
-      <div class="contact-panel">
-        <h3>Autoservicio Zacarias</h3>
-        <p>Tu comercio de confianza.</p>
-
-        <a
-          class="consult-button"
-          href="https://wa.me/?text=Hola%2C%20quisiera%20consultar%20por%20un%20producto."
-          target="_blank"
-          rel="noopener"
-        >
-          Consultar por WhatsApp
-        </a>
+      <div class="controles">
+        <input id="search" type="search" placeholder="Buscar producto, marca o categoría..." />
+        <select id="brandSelect" aria-label="Filtrar por marca">
+          <option value="Todas">Todas las marcas</option>
+        </select>
+        <button id="btnSoloMes" type="button" class="filter-btn">Solo compra del mes</button>
+        <button id="btnLimpiar" type="button" class="filter-btn">Limpiar filtros</button>
       </div>
 
+      <div id="products" class="products-grid"></div>
     </section>
 
+    <section id="contacto" class="section contacto-box">
+      <span class="eyebrow">ESTAMOS CERCA TUYO</span>
+      <h2>¿Tenés alguna consulta?</h2>
+      <p>Contactate con Autoservicio Zacarías para consultar precios, stock o pedidos para el mes.</p>
+      <a id="btnWhatsappGeneral" href="https://wa.me/" target="_blank" rel="noopener noreferrer" class="btn-primary">
+        Consultar por WhatsApp
+      </a>
+    </section>
   </main>
 
-  <!-- PIE DE PÁGINA -->
-  <footer class="site-footer">
-    <h3>Autoservicio Zacarias</h3>
-    <p>Gracias por elegirnos.</p>
-    <p>© 2026 Autoservicio Zacarias. Todos los derechos reservados.</p>
+  <footer class="footer">
+    <p>© 2026 Autoservicio Zacarías · Catálogo digital</p>
   </footer>
 
-  <!-- JAVASCRIPT -->
-  <script src="static/js/app.js"></script>
-
+  <script src="./static/js/app-pages.js"></script>
 </body>
 </html>
