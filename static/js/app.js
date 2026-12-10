@@ -1,10 +1,9 @@
 (() => {
   const tienda = {
     nombre: "Autoservicio Zacarías",
-    whatsapp: "" // Opcional: poné tu número con código de país, ej: "5491112345678"
+    whatsapp: "" // Opcional: poné tu número sin + ni espacios, ej: "5491112345678"
   };
 
-  // Rutas relativas para GitHub Pages y carpeta local
   const imgBase = "./static/img/";
 
   const productos = [
@@ -69,160 +68,182 @@
     { n: "Torta helada", b: "Grido", c: "Congelados", d: "Para reuniones y cumpleaños", mes: false, img: "torta-helada.jpg" }
   ];
 
-  const searchEl = document.getElementById("search");
-  const brandEl = document.getElementById("brandSelect");
-  const catsEl = document.getElementById("categories");
-  const gridEl = document.getElementById("products");
-  const totalEl = document.getElementById("total");
-  const soloMesBtn = document.getElementById("btnSoloMes");
-  const limpiarBtn = document.getElementById("btnLimpiar");
-
-  let catActiva = "Todos";
-  let soloMes = false;
-
-  const norm = (s) =>
-    String(s || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
-
-  const esc = (s) =>
-    String(s || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-
-  function construirLinkWhatsApp(prod) {
-    const texto = `Hola ${tienda.nombre}, quisiera consultar disponibilidad de ${prod.n} (${prod.b}).`;
-    const numero = String(tienda.whatsapp || "").replace(/\D+/g, "");
-    const base = numero ? `https://wa.me/${numero}` : "https://wa.me/";
-    return `${base}?text=${encodeURIComponent(texto)}`;
-  }
-
-  function renderVisual(prod) {
-    const archivo = typeof prod.img === "string" ? prod.img.trim() : "";
-    if (!archivo) {
-      return `<div class="sin-foto">Foto no disponible</div>`;
+  function buscarElemento(ids) {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) return el;
     }
-    const src = archivo.startsWith("http") ? archivo : `${imgBase}${encodeURIComponent(archivo)}`;
-    return `<img src="${esc(src)}" alt="${esc(`${prod.n} - ${prod.b}`)}" loading="lazy" />`;
+    return null;
   }
 
-  function poblarMarcas() {
-    if (!brandEl) return;
-    brandEl.innerHTML = `<option value="Todas">Todas las marcas</option>`;
-    const marcas = [...new Set(productos.map((p) => p.b))].sort((a, b) => a.localeCompare(b));
-    marcas.forEach((m) => {
-      const opt = document.createElement("option");
-      opt.value = m;
-      opt.textContent = m;
-      brandEl.appendChild(opt);
-    });
-  }
+  function init() {
+    const searchEl = buscarElemento(["search", "buscador", "buscar-producto"]);
+    const brandEl = buscarElemento(["brandSelect", "filtro-marca", "marcas"]);
+    const catsEl = buscarElemento(["categories", "categorias", "filtro-categorias"]);
+    let gridEl = buscarElemento(["products", "catalogo-productos", "productos", "lista-productos"]);
+    const totalEl = buscarElemento(["total", "contador-productos"]);
+    const soloMesBtn = buscarElemento(["btnSoloMes", "btn-solo-mes"]);
+    const limpiarBtn = buscarElemento(["btnLimpiar", "btn-limpiar"]);
 
-  function renderCategorias() {
-    if (!catsEl) return;
-    const categorias = ["Todos", ...new Set(productos.map((p) => p.c))];
-    catsEl.innerHTML = "";
-    categorias.forEach((cat) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cat-btn" + (cat === catActiva ? " active" : "");
-      btn.textContent = cat;
-      btn.addEventListener("click", () => {
-        catActiva = cat;
+    if (!gridEl) {
+      const main = document.querySelector("main") || document.body;
+      gridEl = document.createElement("div");
+      gridEl.id = "products";
+      main.appendChild(gridEl);
+    }
+
+    let catActiva = "Todos";
+    let soloMes = false;
+
+    const norm = (s) =>
+      String(s || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    const esc = (s) =>
+      String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+
+    function construirLinkWhatsApp(prod) {
+      const texto = `Hola ${tienda.nombre}, quisiera consultar disponibilidad de ${prod.n} (${prod.b}).`;
+      const numero = String(tienda.whatsapp || "").replace(/\D+/g, "");
+      const base = numero ? `https://wa.me/${numero}` : "https://wa.me/";
+      return `${base}?text=${encodeURIComponent(texto)}`;
+    }
+
+    function renderVisual(prod) {
+      const archivo = typeof prod.img === "string" ? prod.img.trim() : "";
+      if (!archivo) {
+        return `<div class="sin-foto">Foto no disponible</div>`;
+      }
+      const src = archivo.startsWith("http") ? archivo : `${imgBase}${encodeURIComponent(archivo)}`;
+      return `<img src="${esc(src)}" alt="${esc(`${prod.n} - ${prod.b}`)}" loading="lazy" />`;
+    }
+
+    function poblarMarcas() {
+      if (!brandEl) return;
+      brandEl.innerHTML = `<option value="Todas">Todas las marcas</option>`;
+      const marcas = [...new Set(productos.map((p) => p.b))].sort((a, b) => a.localeCompare(b));
+      marcas.forEach((m) => {
+        const opt = document.createElement("option");
+        opt.value = m;
+        opt.textContent = m;
+        brandEl.appendChild(opt);
+      });
+    }
+
+    function renderCategorias() {
+      if (!catsEl) return;
+      const categorias = ["Todos", ...new Set(productos.map((p) => p.c))];
+      catsEl.innerHTML = "";
+      categorias.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (cat === catActiva ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          catActiva = cat;
+          renderCategorias();
+          renderProductos();
+        });
+        catsEl.appendChild(btn);
+      });
+    }
+
+    function renderProductos() {
+      const q = norm(searchEl ? searchEl.value : "");
+      const marca = brandEl ? brandEl.value : "Todas";
+
+      const filtrados = productos.filter((p) => {
+        const okCat = catActiva === "Todos" || p.c === catActiva;
+        const okMarca = marca === "Todas" || p.b === marca;
+        const okMes = !soloMes || Boolean(p.mes);
+        const okTxt = !q || norm(`${p.n} ${p.b} ${p.c} ${p.d}`).includes(q);
+        return okCat && okMarca && okMes && okTxt;
+      });
+
+      if (totalEl) totalEl.textContent = `${filtrados.length} productos`;
+      gridEl.innerHTML = "";
+
+      if (!filtrados.length) {
+        gridEl.innerHTML = `<p class="sin-foto">No hay productos que coincidan con ese filtro.</p>`;
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      filtrados.forEach((p) => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-visual">${renderVisual(p)}</div>
+          <span class="badge">${esc(p.c)}${p.mes ? " · MES" : ""}</span>
+          <h3>${esc(p.n)}</h3>
+          <div class="card-brand">${esc(p.b)}</div>
+          <p>${esc(p.d)}</p>
+          <div class="card-foot">
+            <a class="btn-consultar" href="${esc(construirLinkWhatsApp(p))}" target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a>
+          </div>
+        `;
+
+        const img = card.querySelector(".card-visual img");
+        if (img) {
+          img.addEventListener(
+            "error",
+            () => {
+              const box = img.parentElement;
+              if (box) box.innerHTML = `<div class="sin-foto">Foto no disponible</div>`;
+            },
+            { once: true }
+          );
+        }
+
+        frag.appendChild(card);
+      });
+
+      gridEl.appendChild(frag);
+    }
+
+    poblarMarcas();
+    renderCategorias();
+    renderProductos();
+
+    if (searchEl) searchEl.addEventListener("input", renderProductos);
+    if (brandEl) brandEl.addEventListener("change", renderProductos);
+
+    if (soloMesBtn) {
+      soloMesBtn.addEventListener("click", () => {
+        soloMes = !soloMes;
+        soloMesBtn.classList.toggle("active", soloMes);
+        soloMesBtn.textContent = soloMes ? "Mostrando: Solo compra del mes" : "Ver solo compra del mes";
+        renderProductos();
+      });
+    }
+
+    if (limpiarBtn) {
+      limpiarBtn.addEventListener("click", () => {
+        catActiva = "Todos";
+        soloMes = false;
+        if (searchEl) searchEl.value = "";
+        if (brandEl) brandEl.value = "Todas";
+        if (soloMesBtn) {
+          soloMesBtn.classList.remove("active");
+          soloMesBtn.textContent = "Ver solo compra del mes";
+        }
         renderCategorias();
         renderProductos();
       });
-      catsEl.appendChild(btn);
-    });
-  }
-
-  function renderProductos() {
-    if (!gridEl) return;
-    const q = norm(searchEl ? searchEl.value : "");
-    const marca = brandEl ? brandEl.value : "Todas";
-
-    const filtrados = productos.filter((p) => {
-      const okCat = catActiva === "Todos" || p.c === catActiva;
-      const okMarca = marca === "Todas" || p.b === marca;
-      const okMes = !soloMes || Boolean(p.mes);
-      const okTxt = !q || norm(`${p.n} ${p.b} ${p.c} ${p.d}`).includes(q);
-      return okCat && okMarca && okMes && okTxt;
-    });
-
-    if (totalEl) totalEl.textContent = `${filtrados.length} productos`;
-    gridEl.innerHTML = "";
-
-    if (!filtrados.length) {
-      gridEl.innerHTML = `<p class="sin-resultados">No hay productos que coincidan con el filtro.</p>`;
-      return;
     }
-
-    const frag = document.createDocumentFragment();
-    filtrados.forEach((p) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-visual">${renderVisual(p)}</div>
-        <span class="badge">${esc(p.c)}${p.mes ? " · MES" : ""}</span>
-        <h3>${esc(p.n)}</h3>
-        <div class="card-brand">${esc(p.b)}</div>
-        <p>${esc(p.d)}</p>
-        <div class="card-foot">
-          <a class="btn-consultar" href="${esc(construirLinkWhatsApp(p))}" target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a>
-        </div>
-      `;
-
-      const img = card.querySelector(".card-visual img");
-      if (img) {
-        img.addEventListener(
-          "error",
-          () => {
-            const box = img.parentElement;
-            if (box) box.innerHTML = `<div class="sin-foto">Foto no disponible</div>`;
-          },
-          { once: true }
-        );
-      }
-
-      frag.appendChild(card);
-    });
-
-    gridEl.appendChild(frag);
   }
 
-  poblarMarcas();
-  renderCategorias();
-  renderProductos();
-
-  if (searchEl) searchEl.addEventListener("input", renderProductos);
-  if (brandEl) brandEl.addEventListener("change", renderProductos);
-
-  if (soloMesBtn) {
-    soloMesBtn.addEventListener("click", () => {
-      soloMes = !soloMes;
-      soloMesBtn.classList.toggle("active", soloMes);
-      soloMesBtn.textContent = soloMes ? "Mostrando: Solo compra del mes" : "Ver solo compra del mes";
-      renderProductos();
-    });
-  }
-
-  if (limpiarBtn) {
-    limpiarBtn.addEventListener("click", () => {
-      catActiva = "Todos";
-      soloMes = false;
-      if (searchEl) searchEl.value = "";
-      if (brandEl) brandEl.value = "Todas";
-      if (soloMesBtn) {
-        soloMesBtn.classList.remove("active");
-        soloMesBtn.textContent = "Ver solo compra del mes";
-      }
-      renderCategorias();
-      renderProductos();
-    });
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
   }
 })();
