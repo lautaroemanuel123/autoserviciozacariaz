@@ -1,82 +1,79 @@
 
-
 "use strict";
 
 /* =====================================================
-   AUTOSERVICIO ZACARIAS — CATÁLOGO DE PRODUCTOS
+   AUTOSERVICIO ZACARIAS
+   Catálogo con fotografías de envases reales
+   Fuente: Open Food Facts / Open Beauty Facts
    ===================================================== */
 
 const productos = [
   // ALMACÉN
-  { nombre: "Arroz Gallo Oro", marca: "Gallo", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500" },
-  { nombre: "Arroz Lucchetti", marca: "Lucchetti", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500" },
-  { nombre: "Fideos Spaghetti", marca: "Matarazzo", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=500" },
-  { nombre: "Fideos Tirabuzón", marca: "Lucchetti", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1551462147-ff29053bfc14?w=500" },
-  { nombre: "Aceite de girasol", marca: "Cocinero", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500" },
-  { nombre: "Harina 000", marca: "Pureza", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1627485937980-221c88ac04f9?w=500" },
-  { nombre: "Azúcar", marca: "Ledesma", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1581441363689-1f3c3c414635?w=500" },
-  { nombre: "Yerba Mate", marca: "Playadito", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=500" },
-  { nombre: "Yerba Mate", marca: "Taragüí", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=500" },
-  { nombre: "Yerba Mate", marca: "Amanda", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?w=500" },
-  { nombre: "Sal fina", marca: "Celusal", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1518110925495-5fe2fda0442a?w=500" },
-  { nombre: "Mayonesa", marca: "Hellmann's", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=500" },
-  { nombre: "Ketchup", marca: "Hellmann's", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1472476443507-c7a5948772fc?w=500" },
-  { nombre: "Purê de tomate", marca: "Arcor", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1547592180-85f173990554?w=500" },
-  { nombre: "Lentejas", marca: "Arcor", categoria: "Almacén", imagen: "https://images.unsplash.com/photo-1515543904379-3d757afe72e4?w=500" },
+  { nombre: "Arroz largo fino", marca: "Gallo", categoria: "Almacén", busqueda: "arroz largo fino" },
+  { nombre: "Arroz", marca: "Lucchetti", categoria: "Almacén", busqueda: "arroz" },
+  { nombre: "Fideos spaghetti", marca: "Matarazzo", categoria: "Almacén", busqueda: "spaghetti" },
+  { nombre: "Fideos tirabuzón", marca: "Lucchetti", categoria: "Almacén", busqueda: "tirabuzon" },
+  { nombre: "Aceite de girasol", marca: "Cocinero", categoria: "Almacén", busqueda: "aceite girasol" },
+  { nombre: "Harina 000", marca: "Pureza", categoria: "Almacén", busqueda: "harina" },
+  { nombre: "Azúcar", marca: "Ledesma", categoria: "Almacén", busqueda: "azucar" },
+  { nombre: "Yerba mate", marca: "Playadito", categoria: "Almacén", busqueda: "yerba mate" },
+  { nombre: "Yerba mate", marca: "Taragüí", categoria: "Almacén", busqueda: "yerba mate" },
+  { nombre: "Yerba mate", marca: "Amanda", categoria: "Almacén", busqueda: "yerba mate" },
+  { nombre: "Mayonesa", marca: "Hellmann's", categoria: "Almacén", busqueda: "mayonesa" },
+  { nombre: "Ketchup", marca: "Hellmann's", categoria: "Almacén", busqueda: "ketchup" },
+  { nombre: "Purê de tomate", marca: "Arcor", categoria: "Almacén", busqueda: "pure tomate" },
+  { nombre: "Lentejas", marca: "Arcor", categoria: "Almacén", busqueda: "lentejas" },
 
   // BEBIDAS
-  { nombre: "Coca-Cola 2.25 L", marca: "Coca-Cola", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1554866585-cd94860890b7?w=500" },
-  { nombre: "Sprite 2.25 L", marca: "Sprite", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500" },
-  { nombre: "Fanta Naranja", marca: "Fanta", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1624517452488-04869289c4ca?w=500" },
-  { nombre: "Pepsi", marca: "Pepsi", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500" },
-  { nombre: "Agua mineral", marca: "Villavicencio", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1560023907-5f339617ea30?w=500" },
-  { nombre: "Agua saborizada", marca: "Levité", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1544145945-f90425340c7e?w=500" },
-  { nombre: "Jugo en polvo", marca: "Tang", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500" },
-  { nombre: "Gaseosa", marca: "Manaos", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500" },
-  { nombre: "Gatorade", marca: "Gatorade", categoria: "Bebidas", imagen: "https://images.unsplash.com/photo-1559839914-17aae19cec71?w=500" },
+  { nombre: "Coca-Cola", marca: "Coca-Cola", categoria: "Bebidas", busqueda: "coca cola" },
+  { nombre: "Sprite", marca: "Sprite", categoria: "Bebidas", busqueda: "sprite" },
+  { nombre: "Fanta naranja", marca: "Fanta", categoria: "Bebidas", busqueda: "fanta naranja" },
+  { nombre: "Pepsi", marca: "Pepsi", categoria: "Bebidas", busqueda: "pepsi" },
+  { nombre: "Agua mineral", marca: "Villavicencio", categoria: "Bebidas", busqueda: "agua mineral" },
+  { nombre: "Agua saborizada", marca: "Levité", categoria: "Bebidas", busqueda: "agua saborizada" },
+  { nombre: "Jugo en polvo", marca: "Tang", categoria: "Bebidas", busqueda: "jugo polvo" },
+  { nombre: "Gaseosa", marca: "Manaos", categoria: "Bebidas", busqueda: "gaseosa" },
+  { nombre: "Bebida deportiva", marca: "Gatorade", categoria: "Bebidas", busqueda: "bebida deportiva" },
 
   // LÁCTEOS
-  { nombre: "Leche entera", marca: "La Serenísima", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500" },
-  { nombre: "Leche descremada", marca: "Ilolay", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500" },
-  { nombre: "Yogur bebible", marca: "Yogurísimo", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" },
-  { nombre: "Yogur con cereales", marca: "Ser", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500" },
-  { nombre: "Manteca", marca: "La Serenísima", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500" },
-  { nombre: "Queso cremoso", marca: "Cremón", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500" },
-  { nombre: "Queso rallado", marca: "La Paulina", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?w=500" },
-  { nombre: "Crema de leche", marca: "La Serenísima", categoria: "Lácteos", imagen: "https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=500" },
+  { nombre: "Leche entera", marca: "La Serenísima", categoria: "Lácteos", busqueda: "leche entera" },
+  { nombre: "Leche descremada", marca: "Ilolay", categoria: "Lácteos", busqueda: "leche descremada" },
+  { nombre: "Yogur bebible", marca: "Yogurísimo", categoria: "Lácteos", busqueda: "yogur bebible" },
+  { nombre: "Yogur", marca: "Ser", categoria: "Lácteos", busqueda: "yogur" },
+  { nombre: "Manteca", marca: "La Serenísima", categoria: "Lácteos", busqueda: "manteca" },
+  { nombre: "Queso cremoso", marca: "Cremón", categoria: "Lácteos", busqueda: "queso cremoso" },
+  { nombre: "Queso rallado", marca: "La Paulina", categoria: "Lácteos", busqueda: "queso rallado" },
 
   // GALLETITAS Y GOLOSINAS
-  { nombre: "Oreo", marca: "Oreo", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" },
-  { nombre: "Pepitos", marca: "Bagley", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" },
-  { nombre: "Sonrisas", marca: "Bagley", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" },
-  { nombre: "Chocolinas", marca: "Bagley", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500" },
-  { nombre: "Alfajor triple", marca: "Jorgito", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=500" },
-  { nombre: "Chocolate", marca: "Águila", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1548907040-4d42c9e4a4c2?w=500" },
-  { nombre: "Caramelos", marca: "Sugus", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=500" },
-  { nombre: "Turrón", marca: "Misky", categoria: "Golosinas", imagen: "https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?w=500" },
+  { nombre: "Galletitas Oreo", marca: "Oreo", categoria: "Golosinas", busqueda: "oreo galletitas" },
+  { nombre: "Pepitos", marca: "Bagley", categoria: "Golosinas", busqueda: "pepitos galletitas" },
+  { nombre: "Sonrisas", marca: "Bagley", categoria: "Golosinas", busqueda: "sonrisas galletitas" },
+  { nombre: "Chocolinas", marca: "Bagley", categoria: "Golosinas", busqueda: "chocolinas" },
+  { nombre: "Alfajor", marca: "Jorgito", categoria: "Golosinas", busqueda: "alfajor" },
+  { nombre: "Chocolate", marca: "Águila", categoria: "Golosinas", busqueda: "chocolate" },
+  { nombre: "Caramelos", marca: "Sugus", categoria: "Golosinas", busqueda: "caramelos" },
 
   // LIMPIEZA
-  { nombre: "Detergente", marca: "Magistral", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=500" },
-  { nombre: "Lavandina", marca: "Ayudín", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500" },
-  { nombre: "Jabón en polvo", marca: "Ala", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500" },
-  { nombre: "Suavizante", marca: "Vivere", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500" },
-  { nombre: "Limpiador de pisos", marca: "Poett", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1563453392212-326f5e854473?w=500" },
-  { nombre: "Esponja", marca: "Mortimer", categoria: "Limpieza", imagen: "https://images.unsplash.com/photo-1585421514738-01798e348b17?w=500" },
+  { nombre: "Detergente", marca: "Magistral", categoria: "Limpieza", busqueda: "detergente", fuente: "productos" },
+  { nombre: "Lavandina", marca: "Ayudín", categoria: "Limpieza", busqueda: "lavandina", fuente: "productos" },
+  { nombre: "Jabón en polvo", marca: "Ala", categoria: "Limpieza", busqueda: "jabon polvo", fuente: "productos" },
+  { nombre: "Suavizante", marca: "Vivere", categoria: "Limpieza", busqueda: "suavizante", fuente: "productos" },
+  { nombre: "Limpiador de pisos", marca: "Poett", categoria: "Limpieza", busqueda: "limpiador pisos", fuente: "productos" },
 
   // PERFUMERÍA
-  { nombre: "Shampoo", marca: "Sedal", categoria: "Perfumería", imagen: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" },
-  { nombre: "Acondicionador", marca: "Pantene", categoria: "Perfumería", imagen: "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500" },
-  { nombre: "Jabón", marca: "Dove", categoria: "Perfumería", imagen: "https://images.unsplash.com/photo-1600857544200-b2f666a9a2ec?w=500" },
-  { nombre: "Desodorante", marca: "Rexona", categoria: "Perfumería", imagen: "https://images.unsplash.com/photo-1594035910387-fea47794261f?w=500" },
-  { nombre: "Pasta dental", marca: "Colgate", categoria: "Perfumería", imagen: "https://images.unsplash.com/photo-1609840114035-3c981b782dfe?w=500" },
+  { nombre: "Shampoo", marca: "Sedal", categoria: "Perfumería", busqueda: "shampoo", fuente: "belleza" },
+  { nombre: "Acondicionador", marca: "Pantene", categoria: "Perfumería", busqueda: "acondicionador", fuente: "belleza" },
+  { nombre: "Jabón", marca: "Dove", categoria: "Perfumería", busqueda: "jabon", fuente: "belleza" },
+  { nombre: "Desodorante", marca: "Rexona", categoria: "Perfumería", busqueda: "desodorante", fuente: "belleza" },
+  { nombre: "Pasta dental", marca: "Colgate", categoria: "Perfumería", busqueda: "pasta dental", fuente: "belleza" },
 
-  // CONGELADOS — GRIDO
-  { nombre: "Helado de chocolate", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" },
-  { nombre: "Helado de dulce de leche", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=500" },
-  { nombre: "Helado de frutilla", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500" },
-  { nombre: "Bombón helado", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1488900128323-21503983a07e?w=500" },
-  { nombre: "Palitos helados", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=500" },
-  { nombre: "Torta helada", marca: "Grido", categoria: "Congelados", imagen: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500" }
+  // CONGELADOS
+  { nombre: "Helado de chocolate", marca: "Grido", categoria: "Congelados", busqueda: "helado chocolate" },
+  { nombre: "Helado de dulce de leche", marca: "Grido", categoria: "Congelados", busqueda: "helado dulce de leche" },
+  { nombre: "Helado de frutilla", marca: "Grido", categoria: "Congelados", busqueda: "helado frutilla" },
+  { nombre: "Bombón helado", marca: "Grido", categoria: "Congelados", busqueda: "bombon helado" },
+  { nombre: "Palitos helados", marca: "Grido", categoria: "Congelados", busqueda: "palitos helados" },
+  { nombre: "Torta helada", marca: "Grido", categoria: "Congelados", busqueda: "torta helada" }
 ];
 
 const contenedor = document.getElementById("products");
@@ -85,28 +82,125 @@ const categorias = document.getElementById("categories");
 const total = document.getElementById("total");
 
 let categoriaActiva = "Todos";
+let categoriasPreparadas = false;
 
-function crearTarjeta(producto) {
+function normalizar(texto) {
+  return String(texto || "")
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim();
+}
+
+function escapar(texto) {
+  return String(texto).replace(/[&<>"']/g, caracter => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[caracter]);
+}
+
+function obtenerDominio(producto) {
+  if (producto.fuente === "belleza") {
+    return "world.openbeautyfacts.org";
+  }
+
+  if (producto.fuente === "productos") {
+    return "world.openproductsfacts.org";
+  }
+
+  return "world.openfoodfacts.org";
+}
+
+function coincideConProducto(resultado, producto) {
+  const marcaEncontrada = normalizar(resultado.brands);
+  const nombreEncontrado = normalizar(resultado.product_name);
+  const marcaBuscada = normalizar(producto.marca);
+
+  // Evita mostrar envases de otra marca.
+  if (!marcaEncontrada.includes(marcaBuscada)) {
+    return false;
+  }
+
+  const palabras = normalizar(producto.busqueda)
+    .split(/\s+/)
+    .filter(palabra => palabra.length > 3);
+
+  // Debe coincidir al menos una palabra significativa.
+  return palabras.some(palabra => nombreEncontrado.includes(palabra));
+}
+
+async function buscarFotografia(producto) {
+  const dominio = obtenerDominio(producto);
+
+  const parametros = new URLSearchParams({
+    search_terms: `${producto.marca} ${producto.busqueda}`,
+    fields: "product_name,brands,image_front_url,image_url",
+    page_size: "20"
+  });
+
+  const url = `https://${dominio}/api/v2/search?${parametros}`;
+
+  try {
+    const respuesta = await fetch(url);
+
+    if (!respuesta.ok) {
+      throw new Error("No se pudo consultar la base de datos");
+    }
+
+    const datos = await respuesta.json();
+    const resultados = datos.products || [];
+
+    const coincidencia = resultados.find(resultado =>
+      resultado.image_front_url &&
+      coincideConProducto(resultado, producto)
+    );
+
+    if (coincidencia) {
+      producto.imagen = coincidencia.image_front_url;
+      producto.nombreEncontrado = coincidencia.product_name;
+      producto.fotoDisponible = true;
+    } else {
+      producto.fotoDisponible = false;
+    }
+  } catch (error) {
+    console.warn("No se pudo buscar la foto de:", producto.nombre, error);
+    producto.fotoDisponible = false;
+  }
+
+  renderizarProductos();
+}
+
+function crearTarjeta(producto, indice) {
+  const foto = producto.imagen
+    ? `<img src="${escapar(producto.imagen)}" alt="${escapar(producto.nombreEncontrado || producto.nombre)}" loading="lazy">`
+    : producto.fotoDisponible === false
+      ? `<div class="no-product-image">Foto no disponible</div>`
+      : `<div class="loading-product-image">Buscando envase real...</div>`;
+
+  const mensaje = `Hola, quisiera consultar por ${producto.nombre} marca ${producto.marca}.`;
+
   return `
     <article class="product-card">
       <div class="product-image">
-        <img
-          src="${producto.imagen}"
-          alt="${producto.nombre}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='https://placehold.co/500x400/f1f5f9/475569?text=Imagen+no+disponible';"
-        >
+        ${foto}
       </div>
+
       <div class="product-info">
-        <span class="product-category">${producto.categoria}</span>
-        <h3>${producto.nombre}</h3>
-        <p class="product-brand">${producto.marca}</p>
+        <span class="product-category">${escapar(producto.categoria)}</span>
+        <h3>${escapar(producto.nombre)}</h3>
+        <p class="product-brand">${escapar(producto.marca)}</p>
+
         <a
           class="consult-button"
-          href="https://wa.me/?text=${encodeURIComponent("Hola, quisiera consultar por " + producto.nombre + " marca " + producto.marca + ".")}"
+          href="https://wa.me/?text=${encodeURIComponent(mensaje)}"
           target="_blank"
-          rel="noopener"
-        >Consultar disponibilidad</a>
+          rel="noopener noreferrer"
+        >
+          Consultar disponibilidad
+        </a>
       </div>
     </article>
   `;
@@ -115,39 +209,47 @@ function crearTarjeta(producto) {
 function renderizarProductos() {
   if (!contenedor) return;
 
-  const texto = buscador ? buscador.value.trim().toLowerCase() : "";
+  const texto = normalizar(buscador?.value || "");
 
   const filtrados = productos.filter(producto => {
     const coincideCategoria =
       categoriaActiva === "Todos" ||
       producto.categoria === categoriaActiva;
 
-    const coincideTexto =
+    const contenido = normalizar(
       `${producto.nombre} ${producto.marca} ${producto.categoria}`
-        .toLowerCase()
-        .includes(texto);
+    );
 
-    return coincideCategoria && coincideTexto;
+    return coincideCategoria && contenido.includes(texto);
   });
 
   contenedor.innerHTML = filtrados.length
     ? filtrados.map(crearTarjeta).join("")
     : `<p class="empty-message">No encontramos productos con esa búsqueda.</p>`;
 
-  if (total) total.textContent = `${filtrados.length} productos`;
+  if (total) {
+    total.textContent = `${filtrados.length} productos`;
+  }
 }
 
 function crearCategorias() {
-  if (!categorias) return;
+  if (!categorias || categoriasPreparadas) return;
 
-  const nombres = ["Todos", ...new Set(productos.map(p => p.categoria))];
+  categoriasPreparadas = true;
+
+  const nombres = [
+    "Todos",
+    ...new Set(productos.map(producto => producto.categoria))
+  ];
 
   categorias.innerHTML = nombres.map(nombre => `
     <button
       class="category-button ${nombre === categoriaActiva ? "active" : ""}"
       type="button"
-      data-category="${nombre}"
-    >${nombre}</button>
+      data-category="${escapar(nombre)}"
+    >
+      ${escapar(nombre)}
+    </button>
   `).join("");
 
   categorias.addEventListener("click", evento => {
@@ -156,17 +258,39 @@ function crearCategorias() {
 
     categoriaActiva = boton.dataset.category;
 
-    categorias.querySelectorAll(".category-button").forEach(item => {
-      item.classList.toggle("active", item === boton);
+    categorias.querySelectorAll(".category-button").forEach(elemento => {
+      elemento.classList.toggle("active", elemento === boton);
     });
 
     renderizarProductos();
   });
 }
 
-if (buscador) {
-  buscador.addEventListener("input", renderizarProductos);
+function iniciarBuscador() {
+  if (buscador) {
+    buscador.addEventListener("input", renderizarProductos);
+  }
+}
+
+/* Búsqueda limitada para no enviar demasiadas consultas juntas. */
+async function cargarFotografias() {
+  let siguiente = 0;
+
+  async function trabajador() {
+    while (siguiente < productos.length) {
+      const indice = siguiente++;
+      await buscarFotografia(productos[indice]);
+    }
+  }
+
+  await Promise.all([
+    trabajador(),
+    trabajador(),
+    trabajador()
+  ]);
 }
 
 crearCategorias();
+iniciarBuscador();
 renderizarProductos();
+cargarFotografias();
