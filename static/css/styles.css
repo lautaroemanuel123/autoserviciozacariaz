@@ -1,72 +1,281 @@
-/* Menú superior con separación clara */
-header nav,
-header .nav-links,
-.navbar-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 18px;
+:root {
+  --bg: #050705;
+  --panel: #0b110c;
+  --card: #0e1610;
+  --border: #19d428;
+  --border-soft: rgba(25, 212, 40, 0.35);
+  --accent: #19d428;
+  --accent-bright: #3df54c;
+  --text: #e9f7ea;
+  --muted: #8fb893;
 }
 
-header a {
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-/* Contenedor principal sin recorte a la derecha */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Barra superior y navegación */
+.topbar,
+header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 20px;
+  background: rgba(5, 7, 5, 0.94);
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.brand strong,
+header h1 {
+  display: block;
+  margin: 0;
+  color: var(--accent-bright);
+  font-size: 1.25rem;
+}
+
+.brand span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+nav,
+.nav-links,
+.navbar-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+nav a,
+header a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+nav a:hover,
+header a:hover {
+  color: var(--accent-bright);
+}
+
+/* Contenedor principal */
+main,
 .catalogo,
-.productos-grid,
-.grid-productos,
-#products {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 18px;
+.container {
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 24px 16px 48px;
 }
 
-/* Tarjeta uniforme y prolija */
-.card,
-.producto-card {
+.catalogo-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.catalogo-top h2 {
+  margin: 0;
+  color: var(--accent-bright);
+}
+
+#total {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* Controles de búsqueda y filtros */
+.controles,
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border-soft);
+  border-radius: 10px;
+}
+
+.controles input,
+.controles select,
+.filtros input,
+.filtros select {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 10px 12px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
+
+/* Botones de categoría y acciones */
+#categories,
+.categories,
+.categorias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.cat-btn,
+.btn-limpiar,
+#btnSoloMes,
+#btnLimpiar {
+  padding: 8px 14px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.cat-btn:hover,
+.cat-btn.active,
+#btnSoloMes.active {
+  background: var(--accent);
+  color: #041005;
+  border-color: var(--accent-bright);
+  font-weight: 700;
+}
+
+/* Grilla responsiva sin desbordes ni cortes */
+#products,
+.products-grid,
+.grid-productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 18px;
+  width: 100%;
+}
+
+/* Tarjeta de producto */
+.card {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 14px;
   overflow: hidden;
 }
 
-/* Caja de imagen o mensaje cuando no hay foto */
-.card-img,
-.card-visual,
-.producto-img {
+.card-visual {
   width: 100%;
   height: 165px;
   display: flex;
   align-items: center;
   justify-content: center;
-  text-align: center;
+  background: #060906;
+  border: 1px solid var(--border-soft);
   border-radius: 8px;
-  overflow: hidden;
   margin-bottom: 10px;
+  overflow: hidden;
 }
 
-.card-img img,
-.card-visual img,
-.producto-img img {
+.card-visual img {
   max-width: 100%;
   max-height: 100%;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
+}
+
+.sin-foto {
+  padding: 10px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 8px;
+  margin-bottom: 8px;
+  background: rgba(25, 212, 40, 0.14);
+  color: var(--accent-bright);
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.card h3 {
+  margin: 0 0 4px;
+  font-size: 1.02rem;
+  color: var(--text);
+}
+
+.card-brand {
+  color: var(--accent);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.card p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-soft);
+}
+
+.btn-consultar {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: #041005;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-radius: 8px;
+}
+
+.btn-consultar:hover {
+  background: var(--accent-bright);
 }
