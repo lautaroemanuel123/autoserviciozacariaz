@@ -1,201 +1,154 @@
-(() => {
-  const data = Array.isArray(window.PRODUCTOS_INICIALES) ? window.PRODUCTOS_INICIALES : [];
-  const tienda = window.TIENDA_INFO || { nombre: "Autoservicio Zacarías", whatsapp: "" };
-  const imgBase = window.IMG_BASE_URL || "/static/img/";
 
-  const searchEl = document.getElementById("search");
-  const brandEl = document.getElementById("brandSelect");
-  const catsEl = document.getElementById("categories");
-  const gridEl = document.getElementById("products");
-  const totalEl = document.getElementById("total");
-  const soloMesBtn = document.getElementById("btnSoloMes");
-  const limpiarBtn = document.getElementById("btnLimpiar");
+"use strict";
 
-  let catActiva = "Todos";
-  let soloMes = false;
+/* ==========================================
+   AUTOSERVICIO ZACARIAS
+   Catálogo compatible con GitHub Pages
+========================================== */
 
-  const ICONOS_CATEGORIA = {
-    "Almacén": "🛒",
-    "Bebidas": "🥤",
-    "Lácteos": "🥛",
-    "Golosinas": "🍪",
-    "Limpieza": "🧼",
-    "Perfumería": "🧴",
-    "Congelados": "🍨"
-  };
+const productos = [
+    // ALMACÉN
+    { nombre: "Arroz Gallo", marca: "Gallo", categoria: "Almacén", icono: "🍚" },
+    { nombre: "Fideos Spaghetti", marca: "Matarazzo", categoria: "Almacén", icono: "🍝" },
+    { nombre: "Fideos Tirabuzón", marca: "Lucchetti", categoria: "Almacén", icono: "🍝" },
+    { nombre: "Harina 000", marca: "Pureza", categoria: "Almacén", icono: "🌾" },
+    { nombre: "Harina leudante", marca: "Blancaflor", categoria: "Almacén", icono: "🌾" },
+    { nombre: "Azúcar", marca: "Ledesma", categoria: "Almacén", icono: "🧂" },
+    { nombre: "Aceite de girasol", marca: "Cocinero", categoria: "Almacén", icono: "🫒" },
+    { nombre: "Mayonesa", marca: "Hellmann's", categoria: "Almacén", icono: "🥫" },
+    { nombre: "Sal fina", marca: "Celusal", categoria: "Almacén", icono: "🧂" },
+    { nombre: "Yerba mate", marca: "Playadito", categoria: "Almacén", icono: "🧉" },
+    { nombre: "Yerba mate", marca: "Taragüí", categoria: "Almacén", icono: "🧉" },
+    { nombre: "Yerba mate", marca: "Rosamonte", categoria: "Almacén", icono: "🧉" },
+    { nombre: "Yerba mate", marca: "Unión", categoria: "Almacén", icono: "🧉" },
+    { nombre: "Yerba mate", marca: "La Virginia", categoria: "Almacén", icono: "🧉" },
 
-  function iconoProducto(prod) {
-    const t = `${prod.n} ${prod.c}`.toLowerCase();
-    if (t.includes("arroz")) return "🍚";
-    if (t.includes("fideos")) return "🍝";
-    if (t.includes("harina")) return "🌾";
-    if (t.includes("azúcar") || t.includes("azucar")) return "🍬";
-    if (t.includes("aceite")) return "🫗";
-    if (t.includes("yerba")) return "🧉";
-    if (t.includes("agua")) return "💧";
-    if (t.includes("gaseosa") || t.includes("jugo")) return "🥤";
-    if (t.includes("leche")) return "🥛";
-    if (t.includes("dulce de leche")) return "🍯";
-    if (t.includes("galletitas")) return "🍪";
-    if (t.includes("detergente") || t.includes("lavandina") || t.includes("jabón") || t.includes("jabon")) return "🧽";
-    if (t.includes("shampoo") || t.includes("papel")) return "🧴";
-    if (t.includes("helado")) return "🍨";
-    return ICONOS_CATEGORIA[prod.c] || "🛍️";
-  }
+    // BEBIDAS
+    { nombre: "Coca-Cola", marca: "Coca-Cola", categoria: "Bebidas", icono: "🥤" },
+    { nombre: "Pepsi", marca: "Pepsi", categoria: "Bebidas", icono: "🥤" },
+    { nombre: "Manaos Cola", marca: "Manaos", categoria: "Bebidas", icono: "🥤" },
+    { nombre: "Agua mineral", marca: "Villavicencio", categoria: "Bebidas", icono: "💧" },
+    { nombre: "Agua mineral", marca: "Eco de los Andes", categoria: "Bebidas", icono: "💧" },
+    { nombre: "Jugo en polvo", marca: "Tang", categoria: "Bebidas", icono: "🧃" },
+    { nombre: "Jugo", marca: "Baggio", categoria: "Bebidas", icono: "🧃" },
+    { nombre: "Levité", marca: "Levité", categoria: "Bebidas", icono: "💧" },
 
-  function escapaAtributo(texto) {
-    return String(texto || "")
-      .replace(/&/g, "&amp;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;");
-  }
+    // LÁCTEOS
+    { nombre: "Leche entera", marca: "La Serenísima", categoria: "Lácteos", icono: "🥛" },
+    { nombre: "Leche", marca: "Ilolay", categoria: "Lácteos", icono: "🥛" },
+    { nombre: "Yogur", marca: "Ser", categoria: "Lácteos", icono: "🥛" },
+    { nombre: "Leche", marca: "Sancor", categoria: "Lácteos", icono: "🥛" },
+    { nombre: "Queso crema", marca: "Milkaut", categoria: "Lácteos", icono: "🧀" },
+    { nombre: "Queso untable", marca: "Finlandia", categoria: "Lácteos", icono: "🧀" },
 
-  function renderVisualProducto(prod) {
-    const archivo = typeof prod.img === "string" ? prod.img.trim() : "";
-    const fallbackIcono = iconoProducto(prod);
+    // GOLOSINAS
+    { nombre: "Alfajor", marca: "Guaymallén", categoria: "Golosinas", icono: "🍫" },
+    { nombre: "Alfajor", marca: "Jorgito", categoria: "Golosinas", icono: "🍫" },
+    { nombre: "Chocolate", marca: "Águila", categoria: "Golosinas", icono: "🍫" },
+    { nombre: "Caramelos", marca: "Sugus", categoria: "Golosinas", icono: "🍬" },
+    { nombre: "Chocolate", marca: "Arcor", categoria: "Golosinas", icono: "🍫" },
 
-    if (!archivo) {
-      return fallbackIcono;
+    // GALLETITAS
+    { nombre: "Criollitas", marca: "Bagley", categoria: "Galletitas", icono: "🍪" },
+    { nombre: "Oreo", marca: "Mondelēz", categoria: "Galletitas", icono: "🍪" },
+    { nombre: "Pepitos", marca: "Bagley", categoria: "Galletitas", icono: "🍪" },
+
+    // LIMPIEZA
+    { nombre: "Detergente", marca: "Magistral", categoria: "Limpieza", icono: "🧽" },
+    { nombre: "Lavandina", marca: "Ayudín", categoria: "Limpieza", icono: "🧴" },
+    { nombre: "Jabón para ropa", marca: "Ala", categoria: "Limpieza", icono: "🧼" },
+    { nombre: "Suavizante", marca: "Vivère", categoria: "Limpieza", icono: "🧺" },
+    { nombre: "Limpiador", marca: "Cif", categoria: "Limpieza", icono: "🧽" },
+    { nombre: "Desinfectante", marca: "Lysoform", categoria: "Limpieza", icono: "🧴" },
+
+    // PERFUMERÍA
+    { nombre: "Shampoo", marca: "Sedal", categoria: "Perfumería", icono: "🧴" },
+    { nombre: "Shampoo", marca: "Pantene", categoria: "Perfumería", icono: "🧴" },
+    { nombre: "Jabón", marca: "Dove", categoria: "Perfumería", icono: "🧼" },
+    { nombre: "Pasta dental", marca: "Colgate", categoria: "Perfumería", icono: "🪥" },
+    { nombre: "Desodorante", marca: "Rexona", categoria: "Perfumería", icono: "🧴" },
+    { nombre: "Papel higiénico", marca: "Elite", categoria: "Perfumería", icono: "🧻" },
+
+    // CONGELADOS - GRIDO
+    { nombre: "Helado en pote", marca: "Grido", categoria: "Congelados", icono: "🍦" },
+    { nombre: "Bombones helados", marca: "Grido", categoria: "Congelados", icono: "🍫" },
+    { nombre: "Palitos helados", marca: "Grido", categoria: "Congelados", icono: "🍡" },
+    { nombre: "Torta helada", marca: "Grido", categoria: "Congelados", icono: "🎂" },
+    { nombre: "Postre helado", marca: "Grido", categoria: "Congelados", icono: "🍨" }
+];
+
+/* ELEMENTOS */
+
+const contenedor = document.getElementById("products");
+const buscador = document.getElementById("search");
+const filtro = document.getElementById("categoryFilter");
+
+const normalizar = texto =>
+    texto.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+/* MOSTRAR PRODUCTOS */
+
+function mostrarProductos(lista) {
+    if (!contenedor) return;
+
+    if (lista.length === 0) {
+        contenedor.innerHTML = `
+            <div class="empty-message">
+                <p>No encontramos productos con esa búsqueda.</p>
+            </div>
+        `;
+        return;
     }
 
-    const src = archivo.startsWith("http://") || archivo.startsWith("https://") || archivo.startsWith("/")
-      ? archivo
-      : `${imgBase}${encodeURIComponent(archivo)}`;
+    contenedor.innerHTML = lista.map(producto => `
+        <article class="product-card">
+            <div class="product-image">${producto.icono}</div>
+            <div class="product-info">
+                <span class="product-category">${producto.categoria}</span>
+                <h3>${producto.nombre}</h3>
+                <p>${producto.marca}</p>
+                <span class="product-price">Consultar precio</span>
+            </div>
+        </article>
+    `).join("");
+}
 
-    const alt = escapaAtributo(`${prod.n} - ${prod.b}`);
-    return `<img src="${escapaAtributo(src)}" alt="${alt}" loading="lazy" />`;
-  }
+/* FILTRAR */
 
-  const norm = s =>
-    String(s || "")
-      .normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "")
-      .toLowerCase()
-      .trim();
+function filtrarProductos() {
+    const busqueda = normalizar(buscador?.value || "");
+    const categoria = filtro?.value || "Todos";
 
-  function poblarMarcas() {
-    if (!brandEl) return;
-    brandEl.innerHTML = `<option value="Todas">Todas las marcas</option>`;
-    const marcas = [...new Set(data.map(p => p.b))].sort((a, b) => a.localeCompare(b));
-    marcas.forEach(m => {
-      const opt = document.createElement("option");
-      opt.value = m;
-      opt.textContent = m;
-      brandEl.appendChild(opt);
-    });
-  }
+    const resultado = productos.filter(producto => {
+        const coincideTexto = normalizar(
+            `${producto.nombre} ${producto.marca} ${producto.categoria}`
+        ).includes(busqueda);
 
-  function renderCategorias() {
-    if (!catsEl) return;
-    const categorias = ["Todos", ...new Set(data.map(p => p.c))];
-    catsEl.innerHTML = "";
-    categorias.forEach(cat => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "cat-btn" + (cat === catActiva ? " active" : "");
-      btn.textContent = cat;
-      btn.addEventListener("click", () => {
-        catActiva = cat;
-        renderCategorias();
-        renderProductos();
-      });
-      catsEl.appendChild(btn);
-    });
-  }
+        const coincideCategoria =
+            categoria === "Todos" || producto.categoria === categoria;
 
-  function consultarProducto(prod) {
-    const msg = `Hola ${tienda.nombre}, quisiera consultar precio y disponibilidad de: ${prod.n} (${prod.b}).`;
-    const num = String(tienda.whatsapp || "").replace(/\D+/g, "");
-    const base = num ? `https://wa.me/${num}` : "https://wa.me/";
-    window.open(`${base}?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
-  }
-
-  function renderProductos() {
-    if (!gridEl) return;
-    const q = norm(searchEl ? searchEl.value : "");
-    const marca = brandEl ? brandEl.value : "Todas";
-
-    const filtrados = data.filter(p => {
-      const okCat = catActiva === "Todos" || p.c === catActiva;
-      const okMarca = marca === "Todas" || p.b === marca;
-      const okMes = !soloMes || Boolean(p.mes);
-      const okTxt = !q || norm(`${p.n} ${p.b} ${p.c} ${p.d}`).includes(q);
-      return okCat && okMarca && okMes && okTxt;
+        return coincideTexto && coincideCategoria;
     });
 
-    if (totalEl) {
-      totalEl.textContent = `${filtrados.length} productos`;
-    }
+    mostrarProductos(resultado);
+}
 
-    gridEl.innerHTML = "";
+/* EVENTOS */
 
-    if (!filtrados.length) {
-      gridEl.innerHTML = `<p style="color: var(--muted);">No hay productos que coincidan con ese filtro.</p>`;
-      return;
-    }
+buscador?.addEventListener("input", filtrarProductos);
+filtro?.addEventListener("change", filtrarProductos);
 
-    const frag = document.createDocumentFragment();
-    filtrados.forEach(p => {
-      const art = document.createElement("article");
-      art.className = "card";
-      art.innerHTML = `
-        <div class="card-visual">${renderVisualProducto(p)}</div>
-        <span class="badge">${escapaAtributo(p.c)}${p.mes ? " · MES" : ""}</span>
-        <div class="card-brand">${escapaAtributo(p.b)}</div>
-        <h3>${escapaAtributo(p.n)}</h3>
-        <p>${escapaAtributo(p.d)}</p>
-        <div class="card-foot">
-          <span>Consultar precio</span>
-          <button type="button" class="btn-consultar">Consultar</button>
-        </div>
-      `;
+document.querySelectorAll(".category-card").forEach(boton => {
+    boton.addEventListener("click", () => {
+        filtro.value = boton.dataset.category;
+        filtrarProductos();
 
-      const imgEl = art.querySelector(".card-visual img");
-      if (imgEl) {
-        imgEl.addEventListener("error", () => {
-          const visualBox = imgEl.parentElement;
-          if (visualBox) {
-            visualBox.textContent = iconoProducto(p);
-          }
-        }, { once: true });
-      }
-
-      art.querySelector(".btn-consultar").addEventListener("click", () => consultarProducto(p));
-      frag.appendChild(art);
+        document.getElementById("catalogo")?.scrollIntoView({
+            behavior: "smooth"
+        });
     });
-    gridEl.appendChild(frag);
-  }
+});
 
-  poblarMarcas();
-  renderCategorias();
-  renderProductos();
+/* INICIO */
 
-  if (searchEl) searchEl.addEventListener("input", renderProductos);
-  if (brandEl) brandEl.addEventListener("change", renderProductos);
-
-  if (soloMesBtn) {
-    soloMesBtn.addEventListener("click", () => {
-      soloMes = !soloMes;
-      soloMesBtn.classList.toggle("active", soloMes);
-      soloMesBtn.textContent = soloMes ? "Mostrando: Solo compra del mes" : "Ver solo compra del mes";
-      renderProductos();
-    });
-  }
-
-  if (limpiarBtn) {
-    limpiarBtn.addEventListener("click", () => {
-      catActiva = "Todos";
-      soloMes = false;
-      if (searchEl) searchEl.value = "";
-      if (brandEl) brandEl.value = "Todas";
-      if (soloMesBtn) {
-        soloMesBtn.classList.remove("active");
-        soloMesBtn.textContent = "Ver solo compra del mes";
-      }
-      renderCategorias();
-      renderProductos();
-    });
-  }
-})();
+mostrarProductos(productos);

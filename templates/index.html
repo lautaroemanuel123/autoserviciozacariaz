@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{{ tienda.nombre }} — Productos para el Mes</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <title>Autoservicio Zacarías — Productos para el Mes</title>
+  <link rel="stylesheet" href="./static/css/styles.css" />
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <strong>{{ tienda.nombre }}</strong>
-      <span>{{ tienda.subtitulo }}</span>
+      <strong>Autoservicio Zacarías</strong>
+      <span>EL AUTOSERVICIO QUE TIENE TODO · SURTIDO PARA EL MES</span>
     </div>
     <a class="btn-top" href="#catalogo">Ver catálogo</a>
   </header>
@@ -44,12 +44,6 @@
     <div id="products"></div>
   </main>
 
-  <script id="productos-data" type="application/json">{{ productos | tojson | safe }}</script>
-  <script id="tienda-data" type="application/json">{{ tienda | tojson | safe }}</script>
-  <script>
-    window.PRODUCTOS_INICIALES = JSON.parse(document.getElementById("productos-data").textContent || "[]");
-    window.TIENDA_INFO = JSON.parse(document.getElementById("tienda-data").textContent || "{}");
-  </script>
-  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+  <script src="./static/js/app-pages.js"></script>
 </body>
 </html>
