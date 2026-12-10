@@ -1,0 +1,21 @@
+# Python y Flask
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+instance/
+.flask_session/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+.env
+
+# Sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json

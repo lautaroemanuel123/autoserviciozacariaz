@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ tienda.nombre }} — Productos para el Mes</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <strong>{{ tienda.nombre }}</strong>
+      <span>{{ tienda.subtitulo }}</span>
+    </div>
+    <a class="btn-top" href="#catalogo">Ver catálogo</a>
+  </header>
+
+  <section class="hero">
+    <div class="hero-card">
+      <span class="hero-tag">Autoservicio y minimercado para el mes</span>
+      <h1>El autoservicio que tiene todo para tu mes.</h1>
+      <p>
+        Almacén, bebidas, lácteos, golosinas, limpieza, perfumería y congelados en un solo lugar para surtir tu casa y resolver tu compra mensual rápido.
+      </p>
+    </div>
+  </section>
+
+  <main id="catalogo" class="catalogo">
+    <div class="catalogo-top">
+      <h2>Productos para el mes</h2>
+      <span id="total">0 productos</span>
+    </div>
+
+    <div class="controles">
+      <input id="search" type="search" placeholder="Buscar producto, marca o rubro..." />
+      <select id="brandSelect">
+        <option value="Todas">Todas las marcas</option>
+      </select>
+      <button id="btnSoloMes" type="button" class="cat-btn">Ver solo compra del mes</button>
+      <button id="btnLimpiar" type="button" class="cat-btn">Limpiar filtros</button>
+    </div>
+
+    <div id="categories"></div>
+    <div id="products"></div>
+  </main>
+
+  <script id="productos-data" type="application/json">{{ productos | tojson | safe }}</script>
+  <script id="tienda-data" type="application/json">{{ tienda | tojson | safe }}</script>
+  <script>
+    window.PRODUCTOS_INICIALES = JSON.parse(document.getElementById("productos-data").textContent || "[]");
+    window.TIENDA_INFO = JSON.parse(document.getElementById("tienda-data").textContent || "{}");
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
